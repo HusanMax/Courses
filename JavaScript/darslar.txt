@@ -1,0 +1,7 @@
+1.into javascript
+console.log()
+let, const, var
+number,string,boolean,null,undefined
+alert(), prompt(), confirm(),typeof
+
+2. Shartli opertaorlar
