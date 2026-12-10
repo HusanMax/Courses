@@ -12,3 +12,8 @@ truthy: true, "0", [] {}, 1,-1, 100, "hello", "00"
 Logical opertaorlar
 and &&, or ||, not !
 swich, case, default, continue
+
+3. Loop
+while, do while, for
+spread0perator, length
+for in, for of
