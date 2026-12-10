@@ -5,3 +5,10 @@ number,string,boolean,null,undefined
 alert(), prompt(), confirm(),typeof
 
 2. Shartli opertaorlar
+if, else, else if
+truthy va falsy qiymatlar
+falsy: false, 0, null, NaN, undefined, ""
+truthy: true, "0", [] {}, 1,-1, 100, "hello", "00"
+Logical opertaorlar
+and &&, or ||, not !
+swich, case, default, continue

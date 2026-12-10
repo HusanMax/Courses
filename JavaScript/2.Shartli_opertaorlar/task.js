@@ -1,50 +1,71 @@
 // Task 1
 
-let ismi = prompt("Ismingizni kirting")
-alert(`Salom ${ismi} tanishganimdan xursandman`)
+let yosh = Number(prompt("Yoshingizni kirting"))
 
-// task 2 
-
-let son1 = Number(prompt("BIrinchi sonni kiring"))
-let son2 = Number(prompt("ikkinchi sonni kirting sonni kiring"))
-
-alert(`javob: ${son1} + ${son2} = ${son1 + son2}`)
+if(yosh >= 18){
+    alert("kirishing mumkin")
+}else if(yosh < 18){
+    alert("kirsh mumkin emas")
+}else{
+    alert("Son kirting")
+}
 
 // Task 2
 
-let request = confirm("Sizga Java Script yoqadimi")
+let baho = Number(prompt("Bahoni kirting"))
 
-alert(request)
+if(baho >= 90){
+    alert(`${baho} baho turi: A`)
+}else if(baho >= 60){
+    alert(`${baho} baho turi: B`)
+}else if(baho < 60){
+    alert(`${baho} baho turi: F (yiqilding)`)
+}else{
+    alert("Yiqilding")
+}
 
 // Task 3
 
-console.log(typeof 42);
-console.log(typeof "Bazar");
-console.log(typeof true);
-console.log(typeof null);
+const isLogin = true
+const isActive = true
+
+if(isLogin && isActive){
+    alert("true")
+}
 
 // Task 4
 
-const tenglik = 12 === "12"
+console.log(Boolean(0));         // false
+console.log(Boolean("0"));       // true
+console.log(Boolean(null));      // false
+console.log(Boolean(undefined)); // false
+console.log(Boolean([]));        // true
+console.log(Boolean({}));        // true
+console.log(Boolean(false));     // false
+console.log(Boolean(true));      // true
 
-console.log(tenglik)
+// Task 5
 
-// task 5
+let weekDay = "Dushanba";
 
-let son3 = Number(prompt("BIrinchi sonni kiring"))
-let son4 = Number(prompt("ikkinchi sonni kirting sonni kiring"))
+switch (weekDay) {
+  case "Dushanba":
+  case "Seshanba":
+  case "Chorshanba":
+  case "Payshanba":
+  case "Juma":
+    console.log("Ish kuni");
+    break;
 
-alert(`javob: ${son3} * ${son4} = ${son3 * son4}`)
+  case "Shanba":
+  case "Yakshanba":
+    console.log("Dam olish kuni");
+    break;
 
+  default:
+    console.log("Hafta kuni noto‘g‘ri kiritildi");
+}
 
-// task 5
-
-let son5 = Number(prompt("BIrinchi sonni kiring"))
-let son6 = Number(prompt("ikkinchi sonni kirting sonni kiring"))
-
-alert(`javob: ${son5} - ${son6} = ${son5 - son6}`)
-
-let son7 = Number(prompt("BIrinchi sonni kiring"))
-let son8 = Number(prompt("ikkinchi sonni kirting sonni kiring"))
-
-alert(`javob: ${son7} / ${son8} = ${son7 / son8}`)
+// task 6 
+let score = 44;
+console.log(score >= 50 ? "O'tdi" : "O'tmadi");
