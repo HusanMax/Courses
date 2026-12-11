@@ -17,3 +17,6 @@ swich, case, default, continue
 while, do while, for
 spread0perator, length
 for in, for of
+
+4. Funksyalar: Decloration, expretion, errowfunction
+eval 
