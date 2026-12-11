@@ -20,3 +20,9 @@ for in, for of
 
 4. Funksyalar: Decloration, expretion, errowfunction
 eval 
+
+5. Javava Script Number
+
+toFixed, Math.round, Mathfloor, Math.ceil, parseInt, Math.random
+length, trim, toUpperCase, toLocaleLowerCase, split, includes, slice, splice, join, replace
+callback funksyalar 
