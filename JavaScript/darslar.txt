@@ -26,3 +26,9 @@ eval
 toFixed, Math.round, Mathfloor, Math.ceil, parseInt, Math.random
 length, trim, toUpperCase, toLocaleLowerCase, split, includes, slice, splice, join, replace
 callback funksyalar 
+
+6. JavaScript arraylar va iterables
+
+for of, push, pop, shift, unshift
+map(), filter(), find(), forEach()
+includes(), slice(), splice(), reduce()
