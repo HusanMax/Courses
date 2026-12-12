@@ -42,3 +42,7 @@ new Map, map metodlari
 8. Destructure
 
 ... spread aperator, parse, stringify, Date,
+
+9. OOP
+
+class, cunstructor, new, this,
