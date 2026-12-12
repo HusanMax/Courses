@@ -32,3 +32,9 @@ callback funksyalar
 for of, push, pop, shift, unshift
 map(), filter(), find(), forEach()
 includes(), slice(), splice(), reduce()
+
+7. map va set
+
+new Set, size, add, has, delete, clear
+
+new Map, map metodlari
