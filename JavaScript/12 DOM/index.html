@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12-dars — DOM</title>
+  <style>
+    .box {
+      background-color: gray;
+      width: 120px;
+      height: 120px;
+      margin: 12px 0;
+      padding: 10px;
+    }
+
+    .active {
+      border: 2px solid #22c55e;
+      background-color: #14532d;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body style="background-color: black; color: white">
+  <h1>Hello DOM</h1>
+  <p class="birinchi paragraph" id="bir">1-Paragraph</p>
+  <p class="ikkinchi paragraph" id="ikki">2-Paragraph</p>
+  <p class="uchinchi paragraph" id="uch">3-Paragraph</p>
+  <p class="tortinchi paragraph" id="tort">4-Paragraph</p>
+
+  <div class="box"></div>
+
+  <button id="toggleStyleBtn">Style & Class</button>
+  <button id="toggleBoxBtn">Show / Hide Box</button>
+
+  <form id="demoForm">
+    <input type="text" id="nameInput" placeholder="Ism kiriting">
+    <button type="submit">Yuborish</button>
+  </form>
+
+  <ul id="userList"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
