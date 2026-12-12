@@ -45,12 +45,12 @@ new Map, map metodlari
 
 9. OOP
 
-<<<<<<< HEAD
 class, cunstructor, new, this,
-=======
+
 class, cunstructor, new, this,
 
 10. OOP Principles
-
 encapsulatsya #private, Abstraction,Inheritance, Polymorphism, Static Methods, instanceof Operator, Mixins, 
->>>>>>> fb040774 (10 OOP Principles)
+
+11. Error Handling
+refrense, error, sytaksis error,  try,catch, finally, throw, form validation, 
