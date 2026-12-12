@@ -38,3 +38,7 @@ includes(), slice(), splice(), reduce()
 new Set, size, add, has, delete, clear
 
 new Map, map metodlari
+
+8. Destructure
+
+... spread aperator, parse, stringify, Date,
