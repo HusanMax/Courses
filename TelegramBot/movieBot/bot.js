@@ -121,4 +121,4 @@ bot.on("callback_query", async (query) => {
   }
 });
 
-console.log("🤖 Movie Finder Bot ishga tushdi...");
+console.log("🤖 Movie Finder Bot ishga tushdi link: @movie_finder975_bot  <...");
