@@ -58,3 +58,8 @@ refrense, error, sytaksis error,  try,catch, finally, throw, form validation,
 12.Dom
 getelementbyid, queryselector, append, prepend, appendChild, insertBefore, innertext, text.content, DOM Style, classList, DOM Eventlari, addEventListener, Event Object
 preventDefault(), this va Event Delegation, 
+
+13. Browser Storage
+localstorage: setItem, getitem, removeitem, clear
+sesionStorage: 
+cookes
