@@ -1,2 +1,7 @@
 1. node js intro
 CommonJS, ES module, nodemon, 
+
+2.Node.js Asosiy Modullari
+path, fs, events, http
+dirname,filename, extname, basename, path.join,
+

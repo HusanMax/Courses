@@ -1,4 +1,4 @@
-const prompt = require("prompt-sync")({ sigint: true });
+const prompt = require("prompt-sync")({ sigint: false });
 
 const options = ["tosh", "qaychi", "qog'oz"];
 const beats = {
@@ -7,16 +7,36 @@ const beats = {
   "qog'oz": "tosh",
 };
 
-function askPlayer() {
+function normalizeInput(input) {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/['‘’ʻʼ`´]/g, "'");
+}
+
+function normalizeChoice(input) {
+  if (input === null || input === undefined) return null;
+
+  const tanlov = normalizeInput(String(input));
+  if (tanlov === "chiqish") return "chiqish";
+  if (tanlov === "qogoz") return "qog'oz";
+  if (options.includes(tanlov)) return tanlov;
+
+  return null;
+}
+
+function askPlayer(promptFn = prompt, log = console.log) {
   while (true) {
-    const input = prompt("Variantlardan birini tanlang (tosh, qaychi, qog'oz) yoki 'chiqish': ");
+    const input = promptFn(
+      "Variantlardan birini tanlang (tosh, qaychi, qog'oz) yoki 'chiqish': "
+    );
     if (input === null) return null;
 
-    const tanlov = input.toLowerCase().trim();
-    if (tanlov === "chiqish") return null;
-    if (options.includes(tanlov)) return tanlov;
+    const choice = normalizeChoice(input);
+    if (choice === "chiqish") return null;
+    if (choice) return choice;
 
-    console.log("Bunday variant mavjud emas! Qaytadan urinib ko'ring.");
+    log("Bunday variant mavjud emas! Qaytadan urinib ko'ring.");
   }
 }
 
@@ -25,53 +45,88 @@ function askBot() {
 }
 
 function getWinner(player, bot) {
+  if (!options.includes(player) || !options.includes(bot)) {
+    throw new Error(`Noto'g'ri tanlov: player=${player}, bot=${bot}`);
+  }
   if (player === bot) return "draw";
   return beats[player] === bot ? "player" : "bot";
 }
 
-function askPlayAgain() {
+function askPlayAgain(promptFn = prompt, log = console.log) {
   while (true) {
-    const input = prompt("Yana o'ynaysizmi? (ha/yo'q): ");
+    const input = promptFn("Yana o'ynaysizmi? (ha/yo'q): ");
     if (input === null) return false;
 
-    const answer = input.toLowerCase().trim();
+    const answer = normalizeInput(input);
     if (answer === "ha") return true;
     if (answer === "yo'q" || answer === "yoq") return false;
 
-    console.log("Iltimos, 'ha' yoki 'yo'q' deb javob bering.");
+    log("Iltimos, 'ha' yoki 'yo'q' deb javob bering.");
   }
 }
 
-function playGame() {
+function playGame({ promptFn = prompt, botFn = askBot, log = console.log } = {}) {
   const score = { player: 0, bot: 0, draw: 0 };
 
-  console.log("=== Tosh, Qaychi, Qog'oz o'yini ===");
+  log("=== Tosh, Qaychi, Qog'oz o'yini ===");
 
   while (true) {
-    const playerChoice = askPlayer();
+    const playerChoice = askPlayer(promptFn, log);
     if (!playerChoice) break;
 
-    const botChoice = askBot();
-    console.log(`Siz: ${playerChoice} | Bot: ${botChoice}`);
+    const botChoice = botFn();
+    log(`Siz: ${playerChoice} | Bot: ${botChoice}`);
 
     const winner = getWinner(playerChoice, botChoice);
     score[winner] += 1;
 
     if (winner === "draw") {
-      console.log("Natija: Durang!");
+      log("Natija: Durang!");
     } else if (winner === "player") {
-      console.log("Natija: Siz yutdingiz!");
+      log("Natija: Siz yutdingiz!");
     } else {
-      console.log("Natija: Bot yutdi!");
+      log("Natija: Bot yutdi!");
     }
 
-    console.log(`Hisob -> Siz: ${score.player} | Bot: ${score.bot} | Durang: ${score.draw}\n`);
+    log(
+      `Hisob -> Siz: ${score.player} | Bot: ${score.bot} | Durang: ${score.draw}\n`
+    );
 
-    if (!askPlayAgain()) break;
+    if (!askPlayAgain(promptFn, log)) break;
   }
 
-  console.log("\n=== O'yin yakunlandi ===");
-  console.log(`Yakuniy hisob -> Siz: ${score.player} | Bot: ${score.bot} | Durang: ${score.draw}`);
+  const totalRounds = score.player + score.bot + score.draw;
+  log("\n=== O'yin yakunlandi ===");
+  log(`Jami o'yinlar: ${totalRounds}`);
+  log(
+    `Yakuniy hisob -> Siz: ${score.player} | Bot: ${score.bot} | Durang: ${score.draw}`
+  );
+
+  if (totalRounds > 0) {
+    if (score.player > score.bot) {
+      log("Umumiy natija: Siz g'olib bo'ldingiz!");
+    } else if (score.bot > score.player) {
+      log("Umumiy natija: Bot g'olib bo'ldi!");
+    } else {
+      log("Umumiy natija: Durang!");
+    }
+  }
+
+  return score;
 }
 
-playGame();
+if (require.main === module) {
+  playGame();
+}
+
+module.exports = {
+  options,
+  beats,
+  normalizeInput,
+  normalizeChoice,
+  askPlayer,
+  askBot,
+  getWinner,
+  askPlayAgain,
+  playGame,
+};
