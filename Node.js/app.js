@@ -1,63 +1,26 @@
 const fs = require("fs");
-const path = require("path");
+const http = require("http");
 
-const add = (a, b) => a + b;
+const server = http.createServer((sorov, javob) => {
+  console.log(sorov.method, sorov.url);
 
-function runDemo() {
-  console.log(__dirname);
-  console.log(__filename);
-
-  const faylPath = path.join(__dirname, "images", "car.png");
-  console.log(faylPath);
-
-  const faylPath2 = path.join(
-    "Desktop/Chilonzor N5/NodeJS",
-    "images",
-    "car.png"
-  );
-
-  console.log(faylPath2);
-
-  console.log(path.basename(faylPath2));
-  console.log(path.extname(faylPath2));
-  console.log(path.dirname(faylPath2));
-
-  // fs.writeFile("123123", "Hello!", (err) => {
-  //   if(err) throw err;
-  //   console.log("Fayl successfully yaratilindi!")
-  // })
-
-  fs.readFile(path.join(__dirname, "data.txt"), "utf8", (err, data) => {
-    if (err) {
-      console.log("data.txt o'qilmadi:", err.message);
-      return;
-    }
-    console.log(data);
-  });
-
-  fs.unlink(path.join(__dirname, "bir.txt"), (err) => {
-    if (err) {
-      console.log("bir.txt o'chirilmadi:", err.message);
-      return;
-    }
-    console.log("Fayl o'chirildi!");
-  });
-
-  fs.writeFile(
-    path.join(__dirname, "data.json"),
-    JSON.stringify({ message: "O'chirish uchun" }, null, 2),
-    (err) => {
-      if (err) {
-        console.error("Fayl yaratishda xatolik:", err.message);
-        return;
+  if (sorov.method === "GET" && sorov.url === "/") {
+    javob.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+    javob.end("Hello home page!");
+  } else if (sorov.method === "GET" && sorov.url === "/users") {
+    fs.readFile("users.json", "utf8", (error, data) => {
+      if (error) {
+        javob.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+        return javob.end("Xatolik yuz berdi: " + error.message);
       }
-      console.log("Fayl yaratildi!");
-    }
-  );
-}
 
-if (require.main === module) {
-  runDemo();
-}
+      javob.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      javob.end(data);
+    });
+  } else {
+    javob.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    javob.end("404 - Topilmadi!");
+  }
+});
 
-module.exports = add;
+server.listen(3000, () => console.log("Server 3000 Portda ishlayapti!"));
