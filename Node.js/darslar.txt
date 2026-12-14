@@ -7,3 +7,7 @@ dirname,filename, extname, basename, path.join,
 
 3. server get
 method, listen, createServer, requre
+
+4. Post Put
+reuest.on, chunk
+

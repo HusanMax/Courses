@@ -10,5 +10,11 @@
     "name": "Mustafo",
     "age": 13,
     "address": "Chilonzor"
+  },
+  {
+    "id": 3,
+    "name": "Husan",
+    "age": 22,
+    "address": "Yunusobod"
   }
 ]
