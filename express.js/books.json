@@ -1,0 +1,79 @@
+[
+    {
+        "id": 1,
+        "name": "Sehrli Qalpoqcha",
+        "author": "Xudoyberdi To'xtaboyev",
+        "print": 2024,
+        "shop": true
+    },
+    {
+        "id": 2,
+        "name": "Sariq Devni Minib",
+        "author": "Xudoyberdi To'xtaboyev",
+        "print": 2023,
+        "shop": true
+    },
+    {
+        "id": 3,
+        "name": "O'tkan Kunlar",
+        "author": "Abdulla Qodiriy",
+        "print": 2022,
+        "shop": true
+    },
+    {
+        "id": 4,
+        "name": "Mehrobdan Chayon",
+        "author": "Abdulla Qodiriy",
+        "print": 2021,
+        "shop": false
+    },
+    {
+        "id": 5,
+        "name": "Shum Bola",
+        "author": "G'afur G'ulom",
+        "print": 2024,
+        "shop": true
+    },
+    {
+        "id": 6,
+        "name": "Dunyoning Ishlari",
+        "author": "O'tkir Hoshimov",
+        "print": 2023,
+        "shop": true
+    },
+    {
+        "id": 7,
+        "name": "Ikki Eshik Orasi",
+        "author": "O'tkir Hoshimov",
+        "print": 2022,
+        "shop": false
+    },
+    {
+        "id": 8,
+        "name": "Alkimyogar",
+        "author": "Paulo Coelho",
+        "print": 2024,
+        "shop": true
+    },
+    {
+        "id": 9,
+        "name": "Boy Ota, Kambag'al Ota",
+        "author": "Robert Kiyosaki",
+        "print": 2023,
+        "shop": true
+    },
+    {
+        "id": 10,
+        "name": "Atom Odatlar",
+        "author": "James Clear",
+        "print": 2025,
+        "shop": true
+    },
+    {
+        "id": 11,
+        "name": "Biology",
+        "author": "Mahmud al qulub",
+        "print": 2002,
+        "shop": true
+    }
+]
