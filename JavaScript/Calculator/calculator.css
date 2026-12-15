@@ -1,0 +1,163 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #101014;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s;
+}
+
+.calculator {
+  width: 400px;
+  padding: 22px;
+  background: #1c1c24;
+  border: 1px solid #33333d;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px #0008;
+  transition: 0.3s;
+}
+
+.display {
+  width: 100%;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: #111116;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 600;
+  word-break: break-all;
+  transition: 0.3s;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 60px;
+  border: none;
+  border-radius: 13px;
+  background: #30303a;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+button:hover {
+  background: #454550;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.94);
+}
+
+.operator {
+  background: #a3e635;
+  color: #171717;
+}
+
+.operator:hover {
+  background: #bef264;
+}
+
+.clear {
+  background: #ef4444;
+  color: white;
+}
+
+.clear:hover {
+  background: #dc2626;
+}
+
+.delete {
+  background: #e58b32;
+  color: white;
+}
+
+.delete:hover {
+  background: #f59e0b;
+}
+
+.persent {
+  background: #64748b;
+}
+
+button:last-child {
+  background: #6366f1;
+}
+
+/* Light mode */
+
+body.light {
+  background: #e8eaf0;
+}
+
+body.light .calculator {
+  background: #fff;
+  border-color: #ddd;
+  box-shadow: 0 20px 60px #0002;
+}
+
+body.light .display {
+  background: #f1f2f6;
+  color: #171717;
+}
+
+body.light button:not(.operator):not(.clear):not(.delete):not(.persent) {
+  background: #e5e7eb;
+  color: #171717;
+}
+
+body.light button:hover {
+  filter: brightness(0.92);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button.double {
+  grid-row: span 2;
+  height: auto;
+  background-color: red;
+  font-size: 40px;
+}
+
+
+
+@media (max-width: 400px) {
+  .calculator {
+    width: calc(100% - 30px);
+    padding: 16px;
+  }
+
+  button {
+    height: 55px;
+    font-size: 18px;
+  }
+
+  .display {
+    font-size: 32px;
+  }
+}
