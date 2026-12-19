@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Ali Karimov",
+        "age": 22,
+        "course": "Backend"
+    },
+    {
+        "name": "Madina Rasulova",
+        "age": 20,
+        "course": "Frontend"
+    },
+    {
+        "name": "Javohir Tursunov",
+        "age": 24,
+        "course": "Node.js"
+    },
+    {
+        "name": "Aziza Qodirova",
+        "age": 19,
+        "course": "Fullstack"
+    },
+    {
+        "name": "Sardorbek Xoliqov",
+        "age": 25,
+        "course": "DevOps"
+    }
+]
