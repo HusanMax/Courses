@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const connectDB = require("./config/db");
 const Student = require("./models/Student");
+const Book = require("./models/Book");
 
 const app = express();
 app.use(express.json());
@@ -69,6 +70,8 @@ app.delete("/students/:id", async (req, res) => {
     res.status(400).json({ message: "Noto'g'ri ID" });
   }
 });
+
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
