@@ -1,0 +1,44 @@
+Algoritm murakkabligi | Topshiriqlar 1
+
+1. Bitta elementni o'qish
+A ro'yxatida istalgancha element bo'lishi mumkin. Dastur faqat birinchi elementni oladi va ekranga chiqaradi.
+let x = A[0]; console.log(x);
+Javob / izoh: O(1). Ro'yxat uzunligi oshsa ham faqat bitta element o'qiladi; ish miqdori o'zgarmaydi.
+
+2. Ro'yxatni bir marta ko'rib chiqish
+for (let i = 0; i < n; i++) { console.log(A[i]); }
+Javob / izoh: Sikl n marta ishlaydi. O(n). Har element bir marta chiqariladi.
+
+3. Ikkita ketma-ket sikl
+for (let i = 0; i < n; i++) { amal(); } for (let j = 0; j < n; j++) { amal(); }
+Javob / izoh: Jami 2n qadam. O(n). Ketma-ket sikllar qo'shiladi (n+n=2n), ichma-ich sikl esa ko'paytiriladi (n×n=n²).
+
+4. Ikkita turli uzunlikdagi ro'yxat
+A: n marta amal B: m marta amal
+Javob / izoh: n+m amal. O(n+m). n=30, m=10 → 40 amal.
+
+5. Ichma-ich sikllar
+for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { amal(); } }
+Javob / izoh: n² amal. O(n²).
+
+Algoritm murakkabligi | Topshiriqlar 2
+
+6. Ro'yxatdan qiymat qidirish
+for (let i = 0; i < n; i++) { if (A[i] === target) return i; }
+Javob / izoh: Eng yomon holatda n element tekshiriladi. O(n).
+
+7. Bitta sikl uchun aniq son
+for (let i = 0; i < n; i++) { amal(); } n=12
+Javob / izoh: Sikl tanasi 12 marta ishlaydi. n istalgan son bo'lganda O(n).
+
+8. Ichma-ich sikllar uchun aniq son
+for (let i = 0; i < 5; i++) { for (let j = 0; j < 5; j++) { amal(); } }
+Javob / izoh: Ichki amal 25 marta bajariladi. 5 o'rniga n bo'lsa O(n²).
+
+9. Kirish hajmi ikki baravar bo'lsa
+Bitta sikl: n ta amal. Ichma-ich sikllar: n × n ta amal.
+Javob / izoh: Bitta sikl: 10→20, 2× ko'payadi. Ichma-ich: 100→400, 4× ko'payadi. O(n) va O(n²).
+
+10. Ikki ro'yxatni ketma-ket ko'rib chiqish
+A: n=30 B: m=10
+Javob / izoh: Jami 40 element tekshiriladi. O(n+m). n×m emas, chunki sikllar ketma-ket (qo'shiladi), ichma-ich emas (ko'paytirilmaydi).

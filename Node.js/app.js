@@ -1,6 +1,10 @@
 const fs = require("fs");
 const http = require("http");
 
+function add(a, b) {
+  return a + b;
+}
+
 const server = http.createServer((sorov, javob) => {
   console.log(sorov.method, sorov.url);
 
@@ -133,4 +137,8 @@ const server = http.createServer((sorov, javob) => {
   }
 });
 
-server.listen(3000, () => console.log("Server 3000 Portda ishlayapti!"));
+if (require.main === module) {
+  server.listen(3000, () => console.log("Server 3000 Portda ishlayapti!"));
+}
+
+module.exports = add;

@@ -1,7 +1,13 @@
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const TelegramBot = require("node-telegram-bot-api");
 const movies = require("./movies");
 
-const TOKEN = "9058882627:AAEywYdwJUK7CsjxaIl-G8py0Sflx8amFZg";
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+
+if (!TOKEN) {
+  throw new Error("TELEGRAM_BOT_TOKEN .env faylida ko'rsatilmagan");
+}
 const bot = new TelegramBot(TOKEN, { polling: true });
 
 const GENRES = Object.keys(movies);

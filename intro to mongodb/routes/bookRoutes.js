@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const bookController = require("../controllers/bookController");
+const bookController = require("../controller/BookController");
 
 router.get("/books", bookController.getBooks);
 router.post("/books", bookController.createBook);

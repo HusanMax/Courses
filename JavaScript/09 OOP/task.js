@@ -58,4 +58,3 @@ Car.prototype.getAge = function () {
 
 console.log(firstCar.getAge());
 console.log(secondCar.getAge());
-```[cite: 27]
